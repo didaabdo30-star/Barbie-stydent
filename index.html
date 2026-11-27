@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Girlie Study Studio 💻🎀 | استوديو المذاكرة الذكي</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo, Tajawal, Playfair Display, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- PDF.js for real in-browser PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serifDisplay: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      /* Default: Coding Girlie Pink (Pinterest "me-core" palette) */
+      --accent-color: #e84393;
+      --accent-secondary: #f4a6c1;
+      --accent-soft: rgba(232, 67, 147, 0.12);
+      --bg-main: #fff5f8;
+      --bg-card: #ffffff;
+      --bg-sidebar: #fffafc;
+      --text-main: #4a2c2a;
+      --text-muted: #8c6268;
+      --border-color: #fadadd;
+      --font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Preset 2: Vanillaholic Cream & Espresso */
+    html.theme-vanilla {
+      --accent-color: #9c6644;
+      --accent-secondary: #ddb892;
+      --accent-soft: rgba(156, 102, 68, 0.13);
+      --bg-main: #fdf8f2;
+      --bg-card: #fffdf9;
+      --bg-sidebar: #faf3e8;
+      --text-main: #3d251e;
+      --text-muted: #7f5539;
+      --border-color: #ede0d4;
+    }
+
+    /* Preset 3: Dark Academia Bookworm */
+    html.theme-academia {
+      --accent-color: #d4a373;
+      --accent-secondary: #faedcd;
+      --accent-soft: rgba(212, 163, 115, 0.15);
+      --bg-main: #1c1613;
+      --bg-card: #261e1a;
+      --bg-sidebar: #17120f;
+      --text-main: #f5ebe0;
+      --text-muted: #b09e90;
+      --border-color: #3a2e28;
+    }
+
+    /* Preset 4: Y2K Baddie Dark Pink */
+    html.theme-y2k {
+      --accent-color: #ff69b4;
+      --accent-secondary: #c084fc;
+      --accent-soft: rgba(255, 105, 180, 0.16);
+      --bg-main: #130b14;
+      --bg-card: #1e1220;
+      --bg-sidebar: #180e1a;
+      --text-main: #ffe6f2;
+      --text-muted: #c79bb3;
+      --border-color: #381e3b;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Aesthetic Background Patterns */
+    body.bg-sparkles {
+      background-image:
+        radial-gradient(circle at 18% 20%, var(--accent-soft) 0%, transparent 40%),
+        radial-gradient(circle at 82% 75%, var(--accent-soft) 0%, transparent 45%),
+        radial-gradient(var(--accent-secondary) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      background-attachment: fixed;
+    }
+
+    body.bg-grid {
+      background-size: 26px 26px;
+      background-image:
+        linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+    }
+
+    body.bg-lined {
+      background-size: 100% 34px;
+      background-image: linear-gradient(to bottom, transparent 33px, var(--border-color) 34px);
+    }
+
+    body.bg-solid {
+      background-image: none;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+    }
+
+    .surface-sidebar {
+      background-color: var(--bg-sidebar);
+      border-color: var(--border-color);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    /* Girlie Glossy Sticker Pill */
+    .girlie-badge {
+      background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--accent-soft);
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--accent-secondary); border-radius: 9999px; opacity: 0.5; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="bg-sparkles min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <div class="flex flex-1 min-h-screen relative">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="surface-sidebar border-l rtl:border-l ltr:border-r w-72 shrink-0 flex flex-col fixed lg:sticky top-0 h-screen z-40 transition-transform duration-300 translate-x-full lg:translate-x-0 rtl:right-0 ltr:left-0">
+      <!-- Brand Header -->
+      <div class="p-4 border-b" style="border-color: var(--border-color)">
+        <div class="flex items-center justify-between mb-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl girlie-badge flex items-center justify-center text-lg font-black">
+              🎀
+            </div>
+            <div>
+              <h1 class="font-extrabold text-base leading-tight tracking-tight flex items-center gap-1">
+                <span>Coding Girlie</span>
+                <span class="text-xs">✨</span>
+              </h1>
+              <span class="text-[11px] text-muted font-semibold" data-i18n="privateSpace">استوديو المذاكرة الخاص بكِ</span>
+            </div>
+          </div>
+          <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-xl hover:bg-pink-500/10 text-muted">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Student Profile Card -->
+        <div onclick="openThemeModal()" class="p-3 rounded-2xl border cursor-pointer transition-all hover:scale-[1.01] flex items-center gap-3" style="background-color: var(--accent-soft); border-color: var(--border-color)">
+          <div id="profile-avatar" class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl bg-white/90 shadow-xs shrink-0">
+            👩‍💻
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <p id="profile-name" class="font-extrabold text-sm truncate">Barbie Engineer 💅</p>
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent-color)"></i>
+            </div>
+            <p id="profile-motto" class="text-[11px] text-muted truncate font-medium">what, like it's hard? 💻✨</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subjects / Study Kits List -->
+      <div class="flex-1 overflow-y-auto p-3 space-y-4">
+        <div>
+          <div class="flex items-center justify-between px-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-muted" data-i18n="myStudyKits">موادي الدراسية</span>
+            <span id="kits-count" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-color)">2</span>
+          </div>
+
+          <button onclick="openNewKitModal()" class="w-full py-3 px-3.5 mb-2.5 rounded-2xl girlie-badge font-extrabold text-sm flex items-center justify-center gap-2 hover:opacity-95 transition cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span data-i18n="newStudyKit">إضافة مادة (ملف / يوتيوب / صورة)</span>
+          </button>
+
+          <div id="kits-list" class="space-y-1.5 mt-2">
+            <!-- Dynamic kits -->
+          </div>
+        </div>
+
+        <!-- Cozy Pomodoro Timer -->
+        <div class="p-3.5 rounded-2xl border surface-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold flex items-center gap-1.5">
+              <span>☕</span>
+              <span data-i18n="focusTimer">مؤقت التركيز (25m)</span>
+            </span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-color)">Study Vibe</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="pomo-display" class="text-2xl font-black tracking-wider font-mono">25:00</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="togglePomodoro()" id="pomo-toggle-btn" class="p-2 rounded-xl text-white transition cursor-pointer" style="background-color: var(--accent-color)" title="بدء / إيقاف">
+                <i data-lucide="play" class="w-4 h-4"></i>
+              </button>
+              <button onclick="resetPomodoro()" class="p-2 rounded-xl border hover:bg-pink-500/10 transition cursor-pointer" style="border-color: var(--border-color)" title="إعادة ضبط">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t space-y-2" style="border-color: var(--border-color)">
+        <button onclick="openThemeModal()" class="w-full py-2.5 px-3 rounded-2xl border font-bold text-xs flex items-center justify-between hover:bg-pink-500/5 transition cursor-pointer" style="border-color: var(--border-color)">
+          <span class="flex items-center gap-2">
+            <i data-lucide="palette" class="w-4 h-4" style="color: var(--accent-color)"></i>
+            <span data-i18n="customizeTheme">تغيير الثيم والألوان ✨</span>
+          </span>
+          <span class="w-3.5 h-3.5 rounded-full" style="background-color: var(--accent-color)"></span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleLanguage()" class="flex-1 py-2 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-pink-500/5 transition cursor-pointer" style="border-color: var(--border-color)">
+            <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+            <span id="lang-label">English</span>
+          </button>
+          <button onclick="exportBackup()" class="py-2 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center hover:bg-pink-500/5 transition cursor-pointer" style="border-color: var(--border-color)" title="تحميل نسخة احتياطية">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          </button>
+          <label class="py-2 px-2.5 rounded-xl border text-xs font-bold flex items-center justify-center hover:bg-pink-500/5 transition cursor-pointer" style="border-color: var(--border-color)" title="استعادة نسخة احتياطية">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col min-w-0">
+
+      <!-- Pinterest "me-core" Vibe Top Banner -->
+      <div class="px-4 sm:px-6 py-2 border-b flex items-center justify-between text-xs font-bold" style="background-color: var(--accent-soft); border-color: var(--border-color)">
+        <div class="flex items-center gap-2 truncate">
+          <span>💅</span>
+          <span id="vibe-quote-banner" class="truncate">this Barbie studies Computer Science 💻✨ — Me and my books against the world 📚</span>
+        </div>
+        <button onclick="cycleVibeQuote()" class="shrink-0 px-2.5 py-0.5 rounded-full bg-white/70 dark:bg-black/20 text-[11px] hover:scale-105 transition cursor-pointer" style="color: var(--accent-color)">
+          تغيير العبارة ✨
+        </button>
+      </div>
+
+      <!-- Top Header Bar -->
+      <header class="surface-sidebar/85 backdrop-blur-md border-b sticky top-0 z-20 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl border hover:bg-pink-500/10" style="border-color: var(--border-color)">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="active-kit-emoji" class="text-xl">💻</span>
+              <h2 id="active-kit-title" class="font-extrabold text-base sm:text-lg truncate">Data Structures & Algorithms</h2>
+              <span id="active-kit-source-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-color)">
+                📝 ملخص ذكي
+              </span>
+            </div>
+            <p id="active-kit-meta" class="text-xs text-muted truncate">6 مفاهيم • نسبة الإتقان 50%</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border text-xs font-extrabold surface-card">
+            <span>🔥</span>
+            <span id="streak-count">5</span>
+            <span class="text-muted" data-i18n="daysStreak">أيام</span>
+          </div>
+          <button onclick="openNewKitModal()" class="px-3.5 py-2 rounded-2xl border font-bold text-xs flex items-center gap-1.5 hover:bg-pink-500/10 transition cursor-pointer" style="border-color: var(--accent-color); color: var(--accent-color)">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">مادة جديدة</span>
+          </button>
+          <button onclick="openThemeModal()" class="p-2.5 rounded-2xl girlie-badge transition cursor-pointer" title="تخصيص الثيم">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Study Mode Tabs -->
+      <div class="px-4 sm:px-6 pt-3.5 pb-2.5 border-b overflow-x-auto" style="border-color: var(--border-color)">
+        <div class="flex items-center gap-2 min-w-max">
+          <button onclick="switchMode('smart')" id="tab-smart" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+            <span data-i18n="modeSmart">التعلم الذكي (Smart Study)</span>
+          </button>
+          <button onclick="switchMode('flashcards')" id="tab-flashcards" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span data-i18n="modeFlashcards">البطاقات (Flashcards)</span>
+          </button>
+          <button onclick="switchMode('test')" id="tab-test" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            <span data-i18n="modeTest">اختبار تدريبي (Test)</span>
+          </button>
+          <button onclick="switchMode('guide')" id="tab-guide" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+            <span data-i18n="modeGuide">الملخص والمصدر + AI Tutor</span>
+          </button>
+          <button onclick="switchMode('match')" id="tab-match" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="puzzle" class="w-4 h-4"></i>
+            <span data-i18n="modeMatch">لعبة التوصيل (Match)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Study Workspace -->
+      <div id="workspace-content" class="flex-1 p-4 sm:p-6 max-w-5xl w-full mx-auto">
+        <!-- Rendered via JS -->
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: Pinterest Aesthetic Theme Customizer             -->
+  <!-- ========================================================= -->
+  <div id="theme-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="surface-card border-2 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl animate-pop" style="border-color: var(--border-color)">
+      <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--border-color)">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl girlie-badge flex items-center justify-center text-lg">🎀</div>
+          <div>
+            <h3 class="font-extrabold text-lg">تخصيص الفايبس والثيم الخاص بكِ</h3>
+            <p class="text-xs text-muted">مستوحى من بورد Pinterest الخاص بكِ ✨</p>
+          </div>
+        </div>
+        <button onclick="closeModal('theme-modal')" class="p-2 rounded-xl hover:bg-pink-500/10 text-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-5 mt-5">
+        <!-- Ready-made Pinterest Vibe Presets -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-muted mb-2">اختاري الفايب الجاهز (Aesthetic Presets)</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="applyPreset('pink')" id="preset-btn-pink" class="p-3 rounded-2xl border-2 text-start transition cursor-pointer flex items-center gap-2.5" style="border-color: var(--border-color)">
+              <span class="w-6 h-6 rounded-full bg-[#e84393] shrink-0 ring-2 ring-[#fadadd]"></span>
+              <div>
+                <p class="text-xs font-extrabold">Coding Girlie Pink 🎀</p>
+                <p class="text-[10px] text-muted">وردي ناعم + لمسات باربي</p>
+              </div>
+            </button>
+            <button onclick="applyPreset('vanilla')" id="preset-btn-vanilla" class="p-3 rounded-2xl border-2 text-start transition cursor-pointer flex items-center gap-2.5" style="border-color: var(--border-color)">
+              <span class="w-6 h-6 rounded-full bg-[#9c6644] shrink-0 ring-2 ring-[#ede0d4]"></span>
+              <div>
+                <p class="text-xs font-extrabold">Vanillaholic Cream ☕</p>
+                <p class="text-[10px] text-muted">كريمي دافئ + قهوة</p>
+              </div>
+            </button>
+            <button onclick="applyPreset('academia')" id="preset-btn-academia" class="p-3 rounded-2xl border-2 text-start transition cursor-pointer flex items-center gap-2.5" style="border-color: var(--border-color)">
+              <span class="w-6 h-6 rounded-full bg-[#261e1a] shrink-0 ring-2 ring-[#d4a373]"></span>
+              <div>
+                <p class="text-xs font-extrabold">Bookworm Academia 📚</p>
+                <p class="text-[10px] text-muted">ليلي دافئ لمحبي الكتب</p>
+              </div>
+            </button>
+            <button onclick="applyPreset('y2k')" id="preset-btn-y2k" class="p-3 rounded-2xl border-2 text-start transition cursor-pointer flex items-center gap-2.5" style="border-color: var(--border-color)">
+              <span class="w-6 h-6 rounded-full bg-[#ff69b4] shrink-0 ring-2 ring-[#130b14]"></span>
+              <div>
+                <p class="text-xs font-extrabold">Y2K Baddie Dark 💅</p>
+                <p class="text-[10px] text-muted">أسود + نيون بينك</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Identity -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-muted mb-2">بياناتكِ وشعاركِ</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <span class="text-xs font-bold mb-1 block">الاسم / اللقب</span>
+              <input id="input-user-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border bg-transparent text-sm font-bold focus:outline-none" style="border-color: var(--border-color)" />
+            </div>
+            <div>
+              <span class="text-xs font-bold mb-1 block">العبارة التحفيزية</span>
+              <input id="input-user-motto" type="text" class="w-full px-3.5 py-2.5 rounded-xl border bg-transparent text-sm focus:outline-none" style="border-color: var(--border-color)" />
+            </div>
+          </div>
+          <div class="mt-3">
+            <span class="text-xs font-bold mb-1.5 block">الأيقونة الرمزية</span>
+            <div id="avatar-options" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Custom Accent Color -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-muted mb-2">تخصيص اللون الأساسي</label>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="setAccentColor('#e84393')" class="w-8 h-8 rounded-full bg-[#e84393] hover:scale-110 transition cursor-pointer"></button>
+            <button onclick="setAccentColor('#f472b6')" class="w-8 h-8 rounded-full bg-[#f472b6] hover:scale-110 transition cursor-pointer"></button>
+            <button onclick="setAccentColor('#a855f7')" class="w-8 h-8 rounded-full bg-[#a855f7] hover:scale-110 transition cursor-pointer"></button>
+            <button onclick="setAccentColor('#9c6644')" class="w-8 h-8 rounded-full bg-[#9c6644] hover:scale-110 transition cursor-pointer"></button>
+            <button onclick="setAccentColor('#d97706')" class="w-8 h-8 rounded-full bg-[#d97706] hover:scale-110 transition cursor-pointer"></button>
+            <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer" style="border-color: var(--border-color)">
+              <span>لون مخصص</span>
+              <input id="input-custom-color" type="color" onchange="setAccentColor(this.value)" class="w-5 h-5 border-0 bg-transparent cursor-pointer" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Background Texture -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-muted mb-2">خلفية مساحة المذاكرة</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="setBgPattern('bg-sparkles')" id="bg-btn-bg-sparkles" class="py-2 px-2.5 rounded-xl border text-xs font-bold cursor-pointer">نقاط ونجوم ✨</button>
+            <button onclick="setBgPattern('bg-grid')" id="bg-btn-bg-grid" class="py-2 px-2.5 rounded-xl border text-xs font-bold cursor-pointer">شبكة هندسية</button>
+            <button onclick="setBgPattern('bg-lined')" id="bg-btn-bg-lined" class="py-2 px-2.5 rounded-xl border text-xs font-bold cursor-pointer">دفتر مسطّر</button>
+            <button onclick="setBgPattern('bg-solid')" id="bg-btn-bg-solid" class="py-2 px-2.5 rounded-xl border text-xs font-bold cursor-pointer">لون صافي</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t flex justify-end" style="border-color: var(--border-color)">
+        <button onclick="saveProfileAndClose()" class="px-6 py-2.5 rounded-2xl girlie-badge font-extrabold text-sm cursor-pointer">
+          حفظ الثيم ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: Multi-Source Study Material Creator              -->
+  <!-- (File PDF/Text | Image Notes | YouTube Video | Direct AI) -->
+  <!-- ========================================================= -->
+  <div id="new-kit-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="surface-card border-2 rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl animate-pop" style="border-color: var(--border-color)">
+      <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--border-color)">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl girlie-badge flex items-center justify-center text-white">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-lg">إضافة مادة دراسية جديدة 📚🎀</h3>
+            <p class="text-xs text-muted">ارفعي ملف، صورة نوتس، رابط يوتيوب، أو اكتبي موضوع الدرس وسنحوله لبطاقات واختبار فوراً</p>
+          </div>
+        </div>
+        <button onclick="closeModal('new-kit-modal')" class="p-2 rounded-xl hover:bg-pink-500/10 text-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 mt-4">
+        <!-- Subject Title & Icon -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-extrabold mb-1">اسم المادة أو الدرس</label>
+            <input id="new-kit-title" type="text" class="w-full px-3.5 py-2.5 rounded-2xl border bg-transparent text-sm font-bold focus:outline-none" style="border-color: var(--border-color)" placeholder="مثال: Operating Systems - Lecture 3 💻" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold mb-1">الأيقونة</label>
+            <select id="new-kit-emoji" class="w-full px-3 py-2.5 rounded-2xl border bg-transparent text-sm font-bold focus:outline-none" style="border-color: var(--border-color)">
+              <option value="💻">💻 برمجة / CS</option>
+              <option value="🎀">🎀 عام</option>
+              <option value="📚">📚 كتب / نظري</option>
+              <option value="🧠">🧠 ذكاء اصطناعي</option>
+              <option value="📐">📐 رياضيات</option>
+              <option value="🧬">🧬 علوم / طب</option>
+              <option value="⚖️">⚖️ قانون</option>
+              <option value="🗣️">🗣️ لغات</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4 Source Type Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-2xl border" style="border-color: var(--border-color); background-color: var(--accent-soft)">
+          <button onclick="setSourceTab('file')" id="src-tab-file" class="src-tab py-2 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="file-up" class="w-3.5 h-3.5"></i>
+            <span>ملف (PDF/نص)</span>
+          </button>
+          <button onclick="setSourceTab('image')" id="src-tab-image" class="src-tab py-2 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+            <span>صورة نوتس</span>
+          </button>
+          <button onclick="setSourceTab('youtube')" id="src-tab-youtube" class="src-tab py-2 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+            <span>فيديو يوتيوب</span>
+          </button>
+          <button onclick="setSourceTab('text')" id="src-tab-text" class="src-tab py-2 px-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+            <span>نص / موضوع</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: FILE UPLOAD (PDF, TXT, MD, CSV, JSON) -->
+        <div id="src-pane-file" class="space-y-3">
+          <label class="border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-pink-500/5 transition" style="border-color: var(--accent-color)">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-2" style="background-color: var(--accent-soft)">📄</div>
+            <p class="text-sm font-extrabold">اضغطي لرفع ملف المحاضرة (PDF, TXT, MD, CSV)</p>
+            <p class="text-xs text-muted mt-1">سيتم استخراج النص من ملفكِ تلقائياً وتحويله لبطاقات واختبارات</p>
+            <input type="file" id="file-upload-input" accept=".pdf,.txt,.md,.csv,.json" onchange="handleFileSelected(event)" class="hidden" />
+          </label>
+          <div id="file-preview-box" class="hidden p-3.5 rounded-2xl border text-xs space-y-2" style="border-color: var(--border-color); background-color: var(--accent-soft)">
+            <div class="flex items-center justify-between font-extrabold">
+              <span id="file-name-label">lecture.pdf</span>
+              <span id="file-status-label" class="text-emerald-600">✅ تم استخراج النص</span>
+            </div>
+            <textarea id="extracted-file-text" rows="4" class="w-full p-2.5 rounded-xl border bg-white/80 dark:bg-black/20 text-xs leading-relaxed focus:outline-none" style="border-color: var(--border-color)"></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 2: IMAGE UPLOAD (HANDWRITTEN NOTES / TEXTBOOK PAGE) -->
+        <div id="src-pane-image" class="hidden space-y-3">
+          <label class="border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-pink-500/5 transition" style="border-color: var(--accent-color)">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-2" style="background-color: var(--accent-soft)">📸</div>
+            <p class="text-sm font-extrabold">ارفعي صورة صفحة من الكتاب أو كشكول المحاضرات</p>
+            <p class="text-xs text-muted mt-1">يدعم الصور (PNG, JPG, WEBP) وسيقرأ الذكاء الاصطناعي المحتوى ويلخصه</p>
+            <input type="file" id="image-upload-input" accept="image/*" onchange="handleImageSelected(event)" class="hidden" />
+          </label>
+          <div id="image-preview-box" class="hidden space-y-2">
+            <img id="uploaded-image-preview" class="max-h-48 mx-auto rounded-2xl border shadow-xs object-contain" style="border-color: var(--border-color)" alt="معاينة الصورة" />
+            <input id="image-extra-note" type="text" class="w-full px-3.5 py-2 rounded-xl border bg-transparent text-xs focus:outline-none" style="border-color: var(--border-color)" placeholder="ملاحظة إضافية عن الصورة (اختياري)..." />
+          </div>
+        </div>
+
+        <!-- TAB 3: YOUTUBE VIDEO LINK -->
+        <div id="src-pane-youtube" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold mb-1">ضعي رابط فيديو يوتيوب (YouTube URL):</label>
+            <div class="flex gap-2">
+              <input id="youtube-url-input" type="url" oninput="handleYoutubeUrlChange()" class="flex-1 px-3.5 py-2.5 rounded-2xl border bg-transparent text-sm focus:outline-none" style="border-color: var(--border-color)" placeholder="https://www.youtube.com/watch?v=..." dir="ltr" />
+            </div>
+          </div>
+          <div id="youtube-preview-box" class="hidden rounded-2xl overflow-hidden border p-3 space-y-2" style="border-color: var(--border-color); background-color: var(--accent-soft)">
+            <div class="aspect-video w-full rounded-xl overflow-hidden bg-black">
+              <iframe id="youtube-preview-iframe" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <p id="youtube-detected-title" class="text-xs font-extrabold truncate"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">موضوع الفيديو أو أهم النقاط المذكورة فيه (لتحسين دقة البطاقات):</label>
+            <textarea id="youtube-notes-input" rows="3" class="w-full p-3 rounded-2xl border bg-transparent text-xs leading-relaxed focus:outline-none" style="border-color: var(--border-color)" placeholder="اكتبي عنوان المحاضرة في الفيديو أو أي ملاحظات سريعة عنه وسيقوم الذكاء الاصطناعي ببناء ملخص وبطاقات شاملة له..."></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 4: DIRECT TEXT / TOPIC -->
+        <div id="src-pane-text" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold mb-1">الصقي نص المحاضرة أو اكتبي اسم الموضوع الذي تريدين مذاكرته:</label>
+            <textarea id="ai-source-text" rows="5" class="w-full p-3.5 rounded-2xl border bg-transparent text-sm leading-relaxed focus:outline-none" style="border-color: var(--border-color)" placeholder="مثال: اشرح لي Object-Oriented Programming (OOP) مع أهم 4 مبادئ وأمثلة برمجية..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t flex items-center justify-end gap-2" style="border-color: var(--border-color)">
+        <button onclick="closeModal('new-kit-modal')" class="px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-bold hover:bg-pink-500/5 transition cursor-pointer" style="border-color: var(--border-color)">إلغاء</button>
+        <button id="generate-kit-btn" onclick="handleCreateStudyKit()" class="px-6 py-2.5 rounded-2xl girlie-badge font-extrabold text-xs sm:text-sm flex items-center gap-2 hover:opacity-95 transition cursor-pointer">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span id="generate-kit-btn-text">توليد المادة والبطاقات الآن ✨</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'coding_girlie_study_studio_v2';
+
+    const VIBE_QUOTES = [
+      "this Barbie studies Computer Science 💻✨ — Me and my books against the world 📚",
+      "what, like it's hard? 💅 — Coding Girlie Mode Activated 🎀",
+      "the baddest girls are computer engineers 💻👑 — Keep glowing & coding ✨",
+      "Just one more chapter... 📖☕ — Vanillaholic Study Session 🤍"
+    ];
+
+    const DEFAULT_STATE = {
+      lang: 'ar',
+      quoteIdx: 0,
+      theme: {
+        preset: 'pink',
+        accentColor: '#e84393',
+        bgPattern: 'bg-sparkles',
+      },
+      profile: {
+        name: 'Barbie Engineer 💅',
+        motto: "what, like it's hard? 💻✨",
+        avatar: '👩‍💻',
+      },
+      stats: {
+        streak: 5,
+      },
+      activeKitId: 'kit-cs-dsa',
+      activeMode: 'smart',
+      kits: [
+        {
+          id: 'kit-cs-dsa',
+          title: 'Data Structures & Algorithms 💻🎀',
+          emoji: '💻',
+          sourceType: 'text',
+          sourceMeta: null,
+          summary: 'هياكل البيانات (Data Structures) هي طرق منظمة لتخزين البيانات وإدارتها في الذاكرة بكفاءة، بينما الخوارزميات (Algorithms) هي خطوات منطقية لحل المشكلات بأقل تعقيد زمني ومكاني (Big-O Notation).',
+          items: [
+            { id: 'cs1', term: 'Big-O Notation', def: 'مقياس رياضي يصف الحد الأعلى لتعقيد الوقت أو المساحة للخوارزمية مع زيادة حجم المدخلات.', mastery: 2 },
+            { id: 'cs2', term: 'Stack (المكدس - LIFO)', def: 'هيكل بيانات خطي يعمل بمبدأ آخر من يدخل أول من يخرج (Last-In, First-Out)، مثل زر التراجع Undo.', mastery: 2 },
+            { id: 'cs3', term: 'Queue (الطابور - FIFO)', def: 'هيكل بيانات خطي يعمل بمبدأ أول من يدخل أول من يخرج (First-In, First-Out)، ويُستخدم في جدولة المهام.', mastery: 1 },
+            { id: 'cs4', term: 'Binary Search (البحث الثنائي)', def: 'خوارزمية بحث سريعة تعمل على المصفوفات المرتبة بتقسيم نطاق البحث إلى النصف في كل خطوة بتعقيد O(log n).', mastery: 1 },
+            { id: 'cs5', term: 'Hash Table (جدول التجزئة)', def: 'هيكل بيانات يربط المفاتيح بالقيم (Key-Value) باستخدام دالة تجزئة للوصول للبيانات في وقت شبه ثابت O(1).', mastery: 0 },
+            { id: 'cs6', term: 'Recursion (الاستدعاء الذاتي)', def: 'أسلوب برمجي تستدعي فيه الدالة نفسها لحل نسخ أصغر من نفس المشكلة حتى تصل لحالة الأساس (Base Case).', mastery: 0 }
+          ]
+        },
+        {
+          id: 'kit-se-101',
+          title: 'Software Engineering Principles ✨',
+          emoji: '🎀',
+          sourceType: 'text',
+          sourceMeta: null,
+          summary: 'هندسة البرمجيات تركز على تصميم وبناء واختبار أنظمة برمجية عالية الجودة وقابلة للتوسع والصيانة باستخدام منهجيات منظمة مثل Agile و SOLID.',
+          items: [
+            { id: 'se1', term: 'Agile Methodology', def: 'منهجية مرنة لتطوير البرمجيات تعتمد على تقسيم المشروع إلى دورات قصيرة (Sprints) والتسليم المستمر.', mastery: 2 },
+            { id: 'se2', term: 'Clean Code (الكود النظيف)', def: 'كتابة كود برمجي واضح، بسيط، وسهل القراءة والصيانة من قبل أي مطور آخر في الفريق.', mastery: 1 },
+            { id: 'se3', term: 'Version Control (Git)', def: 'نظام لتتبع التغييرات في الكود المصدري وتسهيل العمل الجماعي والعودة للإصدارات السابقة بأمان.', mastery: 1 },
+            { id: 'se4', term: 'RESTful API', def: 'واجهة برمجية تعتمد على بروتوكول HTTP لتبادل البيانات بين العميل والخادم باستخدام عمليات قياسية مثل GET و POST.', mastery: 0 },
+            { id: 'se5', term: 'Unit Testing (اختبار الوحدات)', def: 'اختبار أصغر جزء مستقل من الكود (مثل دالة واحدة) للتأكد من عمله بشكل صحيح قبل دمجه.', mastery: 0 }
+          ]
+        }
+      ]
+    };
+
+    let appState = loadState();
+
+    let runtime = {
+      fcIndex: 0,
+      fcFlipped: false,
+      fcShuffledItems: null,
+
+      smartQueue: [],
+      smartCurrent: null,
+      smartAnswered: false,
+      smartSelectedIdx: null,
+      smartSessionCorrect: 0,
+      smartSessionTotal: 0,
+
+      testQuestions: [],
+      testUserAnswers: {},
+      testSubmitted: false,
+
+      matchCards: [],
+      matchSelected: [],
+      matchMatchedIds: [],
+      matchTimer: 0,
+      matchInterval: null,
+      matchBestTime: null,
+
+      pomoSeconds: 25 * 60,
+      pomoRunning: false,
+      pomoInterval: null,
+
+      chatHistory: [],
+      sourceTab: 'file',
+      pendingImageBase64: null,
+      pendingImageMime: null,
+      pendingImageDataUrl: null,
+      pendingFileName: null,
+      pendingYoutubeId: null,
+      pendingYoutubeTitle: null
+    };
+
+    // ---------------------------------------------------------
+    // PERSISTENCE & THEME ENGINE
+    // ---------------------------------------------------------
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...parsed };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('تنبيه: مساحة التخزين المحلية ممتلئة، احذفي بعض الصور الكبيرة');
+      }
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const bigint = parseInt(clean, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function applyTheme() {
+      const { preset, accentColor, bgPattern } = appState.theme;
+      const root = document.documentElement;
+
+      root.classList.remove('theme-vanilla', 'theme-academia', 'theme-y2k', 'dark');
+      if (preset === 'vanilla') root.classList.add('theme-vanilla');
+      if (preset === 'academia') root.classList.add('theme-academia', 'dark');
+      if (preset === 'y2k') root.classList.add('theme-y2k', 'dark');
+
+      root.style.setProperty('--accent-color', accentColor);
+      root.style.setProperty('--accent-soft', hexToRgba(accentColor, 0.13));
+
+      document.body.classList.remove('bg-sparkles', 'bg-grid', 'bg-lined', 'bg-solid');
+      document.body.classList.add(bgPattern || 'bg-sparkles');
+
+      const isAr = appState.lang === 'ar';
+      root.lang = appState.lang;
+      root.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('lang-label').textContent = isAr ? 'English' : 'العربية';
+
+      document.getElementById('profile-name').textContent = appState.profile.name;
+      document.getElementById('profile-motto').textContent = appState.profile.motto;
+      document.getElementById('profile-avatar').textContent = appState.profile.avatar;
+      document.getElementById('vibe-quote-banner').textContent = VIBE_QUOTES[appState.quoteIdx % VIBE_QUOTES.length];
+
+      ['pink', 'vanilla', 'academia', 'y2k'].forEach(p => {
+        const btn = document.getElementById(`preset-btn-${p}`);
+        if (btn) {
+          btn.style.borderColor = preset === p ? accentColor : 'var(--border-color)';
+          btn.style.backgroundColor = preset === p ? 'var(--accent-soft)' : 'transparent';
+        }
+      });
+
+      ['bg-sparkles', 'bg-grid', 'bg-lined', 'bg-solid'].forEach(bg => {
+        const btn = document.getElementById(`bg-btn-${bg}`);
+        if (btn) {
+          btn.style.borderColor = bgPattern === bg ? accentColor : 'var(--border-color)';
+          btn.style.backgroundColor = bgPattern === bg ? 'var(--accent-soft)' : 'transparent';
+        }
+      });
+    }
+
+    function applyPreset(preset) {
+      const presetColors = {
+        pink: '#e84393',
+        vanilla: '#9c6644',
+        academia: '#d4a373',
+        y2k: '#ff69b4'
+      };
+      appState.theme.preset = preset;
+      appState.theme.accentColor = presetColors[preset] || '#e84393';
+      saveState();
+      applyTheme();
+      renderWorkspace();
+    }
+
+    function setAccentColor(hex) {
+      appState.theme.accentColor = hex;
+      saveState();
+      applyTheme();
+      renderWorkspace();
+    }
+
+    function setBgPattern(pattern) {
+      appState.theme.bgPattern = pattern;
+      saveState();
+      applyTheme();
+    }
+
+    function cycleVibeQuote() {
+      appState.quoteIdx = (appState.quoteIdx + 1) % VIBE_QUOTES.length;
+      saveState();
+      applyTheme();
+    }
+
+    function toggleLanguage() {
+      appState.lang = appState.lang === 'ar' ? 'en' : 'ar';
+      saveState();
+      applyTheme();
+      renderSidebarKits();
+      renderWorkspace();
+    }
+
+    function openThemeModal() {
+      document.getElementById('input-user-name').value = appState.profile.name;
+      document.getElementById('input-user-motto').value = appState.profile.motto;
+      document.getElementById('input-custom-color').value = appState.theme.accentColor;
+
+      const avatars = ['👩‍💻', '🎀', '👑', '💅', '📚', '☕', '🐆', '✨', '🧠', '🌸', '🎧', '💻'];
+      document.getElementById('avatar-options').innerHTML = avatars.map(av => `
+        <button onclick="selectAvatar('${av}')" class="w-10 h-10 rounded-2xl border text-xl flex items-center justify-center transition hover:scale-110 cursor-pointer ${appState.profile.avatar === av ? 'ring-2' : ''}" style="border-color: var(--border-color); --tw-ring-color: var(--accent-color)">
+          ${av}
+        </button>
+      `).join('');
+
+      applyTheme();
+      openModal('theme-modal');
+    }
+
+    function selectAvatar(av) {
+      appState.profile.avatar = av;
+      openThemeModal();
+    }
+
+    function saveProfileAndClose() {
+      const nameVal = document.getElementById('input-user-name').value.trim();
+      const mottoVal = document.getElementById('input-user-motto').value.trim();
+      if (nameVal) appState.profile.name = nameVal;
+      if (mottoVal) appState.profile.motto = mottoVal;
+      saveState();
+      applyTheme();
+      closeModal('theme-modal');
+      showToast('تم حفظ ثيمكِ الجميل ✨🎀');
+    }
+
+    // ---------------------------------------------------------
+    // SIDEBAR & STUDY KITS
+    // ---------------------------------------------------------
+    function getActiveKit() {
+      return appState.kits.find(k => k.id === appState.activeKitId) || appState.kits[0];
+    }
+
+    function getSourceBadgeText(type) {
+      const map = {
+        file: '📄 ملف مرفوع',
+        image: '📸 صورة نوتس',
+        youtube: '🎬 فيديو يوتيوب',
+        text: '✨ ملخص ذكي'
+      };
+      return map[type] || '✨ ملخص ذكي';
+    }
+
+    function renderSidebarKits() {
+      const list = document.getElementById('kits-list');
+      document.getElementById('kits-count').textContent = appState.kits.length;
+      document.getElementById('streak-count').textContent = appState.stats.streak;
+
+      list.innerHTML = appState.kits.map(kit => {
+        const isActive = kit.id === appState.activeKitId;
+        const masteredCount = kit.items.filter(i => i.mastery >= 2).length;
+        const pct = kit.items.length ? Math.round((masteredCount / kit.items.length) * 100) : 0;
+
+        return `
+          <div onclick="selectKit('${kit.id}')" class="group p-2.5 rounded-2xl border cursor-pointer transition-all flex items-center justify-between gap-2 ${isActive ? 'shadow-xs' : 'hover:bg-pink-500/5'}" style="border-color: ${isActive ? 'var(--accent-color)' : 'transparent'}; background-color: ${isActive ? 'var(--accent-soft)' : 'transparent'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-lg shrink-0">${kit.emoji}</span>
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(kit.title)}</p>
+                <div class="flex items-center gap-1.5 text-[11px] text-muted">
+                  <span>${kit.items.length} مفاهيم</span>
+                  <span>•</span>
+                  <span style="color: var(--accent-color)" class="font-extrabold">${pct}%</span>
+                </div>
+              </div>
+            </div>
+            ${appState.kits.length > 1 ? `
+              <button onclick="deleteKit(event, '${kit.id}')" class="opacity-0 group-hover:opacity-100 p-1.5 rounded-xl hover:bg-rose-500/15 text-rose-500 transition" title="حذف المادة">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const active = getActiveKit();
+      if (active) {
+        const mCount = active.items.filter(i => i.mastery >= 2).length;
+        const pct = active.items.length ? Math.round((mCount / active.items.length) * 100) : 0;
+        document.getElementById('active-kit-emoji').textContent = active.emoji;
+        document.getElementById('active-kit-title').textContent = active.title;
+        document.getElementById('active-kit-source-badge').textContent = getSourceBadgeText(active.sourceType);
+        document.getElementById('active-kit-meta').textContent = `${active.items.length} مفاهيم • نسبة الإتقان ${pct}%`;
+      }
+
+      lucide.createIcons();
+    }
+
+    function selectKit(id) {
+      appState.activeKitId = id;
+      saveState();
+      resetModeStates();
+      renderSidebarKits();
+      renderWorkspace();
+      toggleSidebar(false);
+    }
+
+    function deleteKit(e, id) {
+      e.stopPropagation();
+      if (appState.kits.length <= 1) return;
+      appState.kits = appState.kits.filter(k => k.id !== id);
+      if (appState.activeKitId === id) {
+        appState.activeKitId = appState.kits[0].id;
+      }
+      saveState();
+      resetModeStates();
+      renderSidebarKits();
+      renderWorkspace();
+      showToast('تم حذف المادة 🗑️');
+    }
+
+    function resetModeStates() {
+      runtime.fcIndex = 0;
+      runtime.fcFlipped = false;
+      runtime.fcShuffledItems = null;
+      runtime.smartQueue = [];
+      runtime.smartCurrent = null;
+      runtime.smartAnswered = false;
+      runtime.smartSessionCorrect = 0;
+      runtime.smartSessionTotal = 0;
+      runtime.testQuestions = [];
+      runtime.testUserAnswers = {};
+      runtime.testSubmitted = false;
+      runtime.chatHistory = [];
+      stopMatchTimer();
+      runtime.matchCards = [];
+    }
+
+    function switchMode(mode) {
+      appState.activeMode = mode;
+      saveState();
+      updateTabsUI();
+      renderWorkspace();
+    }
+
+    function updateTabsUI() {
+      ['smart', 'flashcards', 'test', 'guide', 'match'].forEach(m => {
+        const btn = document.getElementById(`tab-${m}`);
+        if (!btn) return;
+        if (appState.activeMode === m) {
+          btn.style.backgroundColor = 'var(--accent-color)';
+          btn.style.color = '#ffffff';
+          btn.classList.add('shadow-sm');
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'var(--text-muted)';
+          btn.classList.remove('shadow-sm');
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // MULTI-SOURCE CREATOR (FILE / IMAGE / YOUTUBE / TEXT)
+    // ---------------------------------------------------------
+    function openNewKitModal() {
+      document.getElementById('new-kit-title').value = '';
+      document.getElementById('ai-source-text').value = '';
+      document.getElementById('youtube-url-input').value = '';
+      document.getElementById('youtube-notes-input').value = '';
+      document.getElementById('image-extra-note').value = '';
+      document.getElementById('file-preview-box').classList.add('hidden');
+      document.getElementById('image-preview-box').classList.add('hidden');
+      document.getElementById('youtube-preview-box').classList.add('hidden');
+
+      runtime.pendingImageBase64 = null;
+      runtime.pendingImageMime = null;
+      runtime.pendingImageDataUrl = null;
+      runtime.pendingFileName = null;
+      runtime.pendingYoutubeId = null;
+      runtime.pendingYoutubeTitle = null;
+
+      setSourceTab('file');
+      openModal('new-kit-modal');
+    }
+
+    function setSourceTab(tab) {
+      runtime.sourceTab = tab;
+      ['file', 'image', 'youtube', 'text'].forEach(t => {
+        const btn = document.getElementById(`src-tab-${t}`);
+        const pane = document.getElementById(`src-pane-${t}`);
+        if (t === tab) {
+          btn.style.backgroundColor = 'var(--accent-color)';
+          btn.style.color = '#ffffff';
+          pane.classList.remove('hidden');
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'var(--text-main)';
+          pane.classList.add('hidden');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // 1. Handle PDF / Text File Upload
+    async function handleFileSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      runtime.pendingFileName = file.name;
+      const previewBox = document.getElementById('file-preview-box');
+      const nameLabel = document.getElementById('file-name-label');
+      const statusLabel = document.getElementById('file-status-label');
+      const textBox = document.getElementById('extracted-file-text');
+
+      previewBox.classList.remove('hidden');
+      nameLabel.textContent = `📄 ${file.name}`;
+      statusLabel.textContent = '⏳ جاري قراءة الملف...';
+
+      if (!document.getElementById('new-kit-title').value.trim()) {
+        document.getElementById('new-kit-title').value = file.name.replace(/\.[^/.]+$/, "");
+      }
+
+      try {
+        if (file.name.toLowerCase().endsWith('.pdf') && window.pdfjsLib) {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          let fullText = '';
+          const maxPages = Math.min(pdf.numPages, 15);
+          for (let p = 1; p <= maxPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            fullText += content.items.map(item => item.str).join(' ') + '\n';
+          }
+          textBox.value = fullText.trim();
+          statusLabel.textContent = `✅ تم استخراج النص (${maxPages} صفحات)`;
+        } else {
+          const text = await file.text();
+          textBox.value = text.slice(0, 15000);
+          statusLabel.textContent = '✅ جاهز للتلخيص';
+        }
+      } catch (err) {
+        statusLabel.textContent = '⚠️ تعذر القراءة التلقائية، يمكنكِ لصق النص هنا';
+      }
+    }
+
+    // 2. Handle Image Upload
+    function handleImageSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      runtime.pendingImageMime = file.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        runtime.pendingImageDataUrl = dataUrl;
+        runtime.pendingImageBase64 = dataUrl.split(',')[1];
+        document.getElementById('uploaded-image-preview').src = dataUrl;
+        document.getElementById('image-preview-box').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 3. Handle YouTube Link
+    function extractYoutubeId(url) {
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    async function handleYoutubeUrlChange() {
+      const url = document.getElementById('youtube-url-input').value.trim();
+      const vidId = extractYoutubeId(url);
+      const previewBox = document.getElementById('youtube-preview-box');
+
+      if (!vidId) {
+        previewBox.classList.add('hidden');
+        runtime.pendingYoutubeId = null;
+        return;
+      }
+
+      runtime.pendingYoutubeId = vidId;
+      previewBox.classList.remove('hidden');
+      document.getElementById('youtube-preview-iframe').src = `https://www.youtube.com/embed/${vidId}`;
+
+      try {
+        const res = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${vidId}`);
+        const data = await res.json();
+        if (data && data.title) {
+          runtime.pendingYoutubeTitle = data.title;
+          document.getElementById('youtube-detected-title').textContent = `🎬 ${data.title}`;
+          if (!document.getElementById('new-kit-title').value.trim()) {
+            document.getElementById('new-kit-title').value = data.title;
+          }
+        }
+      } catch (e) {
+        document.getElementById('youtube-detected-title').textContent = `🎬 YouTube Video (${vidId})`;
+      }
+    }
+
+    // Create Study Kit from Selected Source
+    async function handleCreateStudyKit() {
+      const titleInput = document.getElementById('new-kit-title').value.trim();
+      const emoji = document.getElementById('new-kit-emoji').value;
+      const btn = document.getElementById('generate-kit-btn');
+      const btnText = document.getElementById('generate-kit-btn-text');
+
+      let sourceContent = '';
+      let sourceMeta = null;
+      let imagePayload = null;
+
+      if (runtime.sourceTab === 'file') {
+        sourceContent = document.getElementById('extracted-file-text').value.trim();
+        if (!sourceContent) {
+          showToast('يرجى رفع ملف أو التأكد من وجود نص مستخرج 📄');
+          return;
+        }
+        sourceMeta = { fileName: runtime.pendingFileName || 'ملف دراسي' };
+      } else if (runtime.sourceTab === 'image') {
+        if (!runtime.pendingImageBase64) {
+          showToast('يرجى اختيار صورة للنوتس أو الكتاب أولاً 📸');
+          return;
+        }
+        sourceContent = document.getElementById('image-extra-note').value.trim() || titleInput || 'استخراج وشرح محتوى الصورة الدراسية';
+        imagePayload = { mimeType: runtime.pendingImageMime, data: runtime.pendingImageBase64 };
+        // Store compressed preview if small enough
+        sourceMeta = { imageUrl: runtime.pendingImageDataUrl.length < 350000 ? runtime.pendingImageDataUrl : null };
+      } else if (runtime.sourceTab === 'youtube') {
+        if (!runtime.pendingYoutubeId) {
+          showToast('يرجى وضع رابط فيديو يوتيوب صحيح 🎬');
+          return;
+        }
+        const vidTitle = runtime.pendingYoutubeTitle || titleInput || 'محاضرة يوتيوب';
+        const extraNotes = document.getElementById('youtube-notes-input').value.trim();
+        sourceContent = `فيديو يوتيوب تعليمي بعنوان: "${vidTitle}".\nملاحظات وتفاصيل الفيديو: ${extraNotes || 'اشرح أهم المفاهيم والمصطلحات الأساسية المتعلقة بعنوان هذا الفيديو بالتفصيل.'}`;
+        sourceMeta = { youtubeId: runtime.pendingYoutubeId, youtubeTitle: vidTitle };
+      } else {
+        sourceContent = document.getElementById('ai-source-text').value.trim();
+        if (!sourceContent && !titleInput) {
+          showToast('اكتبي موضوع الدرس أو الصقي النص أولاً ✨');
+          return;
+        }
+      }
+
+      btn.disabled = true;
+      btnText.textContent = 'جاري تحليل المحتوى وتجهيز البطاقات... 🎀⏳';
+
+      try {
+        const generated = await callGeminiStructuredKit(titleInput, sourceContent, imagePayload);
+        const newKit = {
+          id: `kit-${Date.now()}`,
+          title: generated.title || titleInput || 'مادة دراسية جديدة',
+          emoji,
+          sourceType: runtime.sourceTab,
+          sourceMeta,
+          summary: generated.summary,
+          items: generated.items.map((it, idx) => ({
+            id: `item-${Date.now()}-${idx}`,
+            term: it.term,
+            def: it.definition,
+            mastery: 0
+          }))
+        };
+
+        appState.kits.unshift(newKit);
+        appState.activeKitId = newKit.id;
+        saveState();
+        resetModeStates();
+        renderSidebarKits();
+        renderWorkspace();
+        closeModal('new-kit-modal');
+        showToast('تم تجهيز مادتكِ بالبطاقات والاختبار بنجاح! 🎀✨');
+      } catch (err) {
+        const fallbackItems = smartLocalExtract(titleInput || 'الدرس الجديد', sourceContent);
+        const newKit = {
+          id: `kit-${Date.now()}`,
+          title: titleInput || runtime.pendingYoutubeTitle || runtime.pendingFileName || 'مادة دراسية جديدة',
+          emoji,
+          sourceType: runtime.sourceTab,
+          sourceMeta,
+          summary: sourceContent.slice(0, 280) || `ملخص منظم لمادة ${titleInput}`,
+          items: fallbackItems
+        };
+        appState.kits.unshift(newKit);
+        appState.activeKitId = newKit.id;
+        saveState();
+        resetModeStates();
+        renderSidebarKits();
+        renderWorkspace();
+        closeModal('new-kit-modal');
+        showToast('تم إنشاء المادة بنجاح 📚✨');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'توليد المادة والبطاقات الآن ✨';
+      }
+    }
+
+    function smartLocalExtract(title, text) {
+      const sentences = text.split(/[.،\n]+/).map(s => s.trim()).filter(s => s.length > 10);
+      if (sentences.length >= 2) {
+        return sentences.slice(0, 6).map((s, idx) => {
+          const words = s.split(' ');
+          const term = words.slice(0, 3).join(' ');
+          return { id: `loc-${Date.now()}-${idx}`, term: `${term}...`, def: s, mastery: 0 };
+        });
+      }
+      return [
+        { id: `loc-1`, term: `المفهوم الأساسي في ${title}`, def: text || `شرح القواعد والمبادئ الرئيسية لموضوع ${title}.`, mastery: 0 },
+        { id: `loc-2`, term: `التطبيق العملي لـ ${title}`, def: `كيفية توظيف مفاهيم ${title} في حل المشكلات العملية.`, mastery: 0 }
+      ];
+    }
+
+    // ---------------------------------------------------------
+    // GEMINI API (TEXT + VISION IMAGE + STRUCTURED JSON)
+    // ---------------------------------------------------------
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let i = 0; i <= maxRetries; i++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.ok) return await res.json();
+          if (res.status !== 429 && res.status < 500) throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          if (i === maxRetries) throw err;
+        }
+        await new Promise(r => setTimeout(r, delay));
+        delay *= 2;
+      }
+    }
+
+    async function callGeminiStructuredKit(title, sourceText, imagePayload = null) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const prompt = `أنتِ مساعدة مذاكرة ذكية لطالبة جامعية متفوقة (Coding Girlie / CS & Bookworm). حللي المحتوى المرفق (سواء كان نصاً، ملفاً، رابط يوتيوب، أو صورة لنوتس/كتاب) وأنشئي حزمة مذاكرة منظمة بنفس لغة المحتوى (عربي أو إنجليزي مع الحفاظ على المصطلحات التقنية بالإنجليزية).
+العنوان المقترح: ${title || 'غير محدد'}
+المحتوى: ${sourceText}
+
+المطلوب:
+1. عنوان دقيق وجذاب للدرس.
+2. ملخص تنفيذي واضح ومرتب في 3 إلى 4 جمل.
+3. قائمة من 6 إلى 8 مصطلحات أو مفاهيم أساسية مستخرجة من المحتوى، مع تعريف دقيق ومختصر لكل مفهوم يصلح كبطاقة تعليمية وسؤال اختبار.`;
+
+      const parts = [{ text: prompt }];
+      if (imagePayload && imagePayload.data) {
+        parts.push({
+          inlineData: {
+            mimeType: imagePayload.mimeType,
+            data: imagePayload.data
+          }
+        });
+      }
+
+      const payload = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              title: { type: "STRING" },
+              summary: { type: "STRING" },
+              items: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    term: { type: "STRING" },
+                    definition: { type: "STRING" }
+                  },
+                  required: ["term", "definition"]
+                }
+              }
+            },
+            required: ["title", "summary", "items"]
+          }
+        }
+      };
+
+      const result = await fetchWithBackoff(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawJson) throw new Error('Empty AI response');
+      return JSON.parse(rawJson);
+    }
+
+    async function callGeminiText(systemPrompt, userQuery) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        }
+      };
+
+      const result = await fetchWithBackoff(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error('Empty tutor response');
+      return text;
+    }
+
+    // ---------------------------------------------------------
+    // STUDY MODE 1: SMART STUDY (ADAPTIVE)
+    // ---------------------------------------------------------
+    function initSmartStudy() {
+      const kit = getActiveKit();
+      const sorted = [...kit.items].sort((a, b) => a.mastery - b.mastery);
+      runtime.smartQueue = sorted.map(item => item.id);
+      nextSmartQuestion();
+    }
+
+    function nextSmartQuestion() {
+      const kit = getActiveKit();
+      if (runtime.smartQueue.length === 0) {
+        runtime.smartCurrent = null;
+        return;
+      }
+      const nextId = runtime.smartQueue[0];
+      const target = kit.items.find(i => i.id === nextId);
+      if (!target) {
+        runtime.smartQueue.shift();
+        nextSmartQuestion();
+        return;
+      }
+
+      const others = kit.items.filter(i => i.id !== target.id);
+      const shuffledOthers = shuffleArray(others).slice(0, 3);
+      const options = shuffleArray([target, ...shuffledOthers]);
+
+      runtime.smartCurrent = {
+        item: target,
+        options,
+        askDefinition: Math.random() > 0.35
+      };
+      runtime.smartAnswered = false;
+      runtime.smartSelectedIdx = null;
+    }
+
+    function answerSmartQuestion(idx) {
+      if (runtime.smartAnswered || !runtime.smartCurrent) return;
+      runtime.smartAnswered = true;
+      runtime.smartSelectedIdx = idx;
+      runtime.smartSessionTotal++;
+
+      const chosen = runtime.smartCurrent.options[idx];
+      const target = runtime.smartCurrent.item;
+      const isCorrect = chosen.id === target.id;
+
+      const kit = getActiveKit();
+      const realItem = kit.items.find(i => i.id === target.id);
+
+      runtime.smartQueue.shift();
+
+      if (isCorrect) {
+        runtime.smartSessionCorrect++;
+        if (realItem && realItem.mastery < 2) realItem.mastery++;
+      } else {
+        if (realItem && realItem.mastery > 0) realItem.mastery--;
+        const insertAt = Math.min(2, runtime.smartQueue.length);
+        runtime.smartQueue.splice(insertAt, 0, target.id);
+      }
+
+      saveState();
+      renderSidebarKits();
+      renderWorkspace();
+    }
+
+    function renderSmartStudy(container) {
+      const kit = getActiveKit();
+      if (kit.items.length < 2) {
+        container.innerHTML = `<div class="surface-card border rounded-3xl p-8 text-center">أضيفي مفهومين على الأقل لتفعيل التعلم الذكي 🎀</div>`;
+        return;
+      }
+
+      if (runtime.smartQueue.length === 0 && !runtime.smartCurrent && runtime.smartSessionTotal === 0) {
+        initSmartStudy();
+      }
+
+      if (!runtime.smartCurrent) {
+        const acc = runtime.smartSessionTotal ? Math.round((runtime.smartSessionCorrect / runtime.smartSessionTotal) * 100) : 100;
+        container.innerHTML = `
+          <div class="surface-card border-2 rounded-3xl p-8 sm:p-10 text-center max-w-xl mx-auto shadow-sm animate-pop" style="border-color: var(--border-color)">
+            <div class="w-20 h-20 rounded-3xl mx-auto flex items-center justify-center text-4xl mb-4" style="background-color: var(--accent-soft)">👑</div>
+            <h3 class="text-2xl font-black mb-1">Slayed it, ${escapeHtml(appState.profile.name)}! 💅</h3>
+            <p class="text-muted text-sm mb-6">أنهيتِ جولة التعلم الذكي لهذه المادة بنجاح مبهر!</p>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="p-4 rounded-2xl border" style="border-color: var(--border-color)">
+                <span class="text-xs text-muted block">دقة الإجابات</span>
+                <span class="text-2xl font-black" style="color: var(--accent-color)">${acc}%</span>
+              </div>
+              <div class="p-4 rounded-2xl border" style="border-color: var(--border-color)">
+                <span class="text-xs text-muted block">الأسئلة المجابة</span>
+                <span class="text-2xl font-black">${runtime.smartSessionTotal}</span>
+              </div>
+            </div>
+            <button onclick="runtime.smartSessionTotal=0; runtime.smartSessionCorrect=0; initSmartStudy(); renderWorkspace();" class="px-6 py-3 rounded-2xl girlie-badge font-extrabold text-sm cursor-pointer">
+              بدء جولة جديدة ✨
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const { item, options, askDefinition } = runtime.smartCurrent;
+      const masteredCount = kit.items.filter(i => i.mastery >= 2).length;
+      const progressPct = Math.round((masteredCount / kit.items.length) * 100);
+
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-5 animate-pop">
+          <!-- Progress Bar -->
+          <div class="surface-card border rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex justify-between text-xs font-extrabold mb-1.5">
+                <span>نسبة إتقان المادة</span>
+                <span style="color: var(--accent-color)">${masteredCount} / ${kit.items.length} (${progressPct}%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--accent-soft)">
+                <div class="h-full rounded-full transition-all duration-500" style="width: ${progressPct}%; background-color: var(--accent-color)"></div>
+              </div>
+            </div>
+            <div class="text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0" style="background-color: var(--accent-soft); color: var(--accent-color)">
+              متبقي: ${runtime.smartQueue.length}
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="surface-card border-2 rounded-3xl p-6 sm:p-8 shadow-sm" style="border-color: var(--border-color)">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-color)">
+                ${askDefinition ? 'ما هو المصطلح المناسب لهذا الوصف؟' : 'اختاري التعريف الصحيح للمصطلح:'}
+              </span>
+              <span class="text-xs font-bold text-muted">
+                ${item.mastery === 2 ? '👑 مُتقن' : item.mastery === 1 ? '✨ قيد التعلم' : '🎀 جديد'}
+              </span>
+            </div>
+
+            <p class="text-lg sm:text-xl font-extrabold leading-relaxed mb-6">
+              ${escapeHtml(askDefinition ? item.def : item.term)}
+            </p>
+
+            <div class="space-y-3">
+              ${options.map((opt, idx) => {
+                let btnStyle = 'border-color: var(--border-color);';
+                let badge = `<span class="w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-extrabold shrink-0" style="border-color: var(--border-color)">${idx + 1}</span>`;
+
+                if (runtime.smartAnswered) {
+                  if (opt.id === item.id) {
+                    btnStyle = 'border-color: #10b981; background-color: rgba(16, 185, 129, 0.14);';
+                    badge = `<span class="w-7 h-7 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>`;
+                  } else if (idx === runtime.smartSelectedIdx) {
+                    btnStyle = 'border-color: #f43f5e; background-color: rgba(244, 63, 94, 0.14);';
+                    badge = `<span class="w-7 h-7 rounded-xl bg-rose-500 text-white flex items-center justify-center text-xs font-bold shrink-0">✕</span>`;
+                  }
+                }
+
+                return `
+                  <button onclick="answerSmartQuestion(${idx})" ${runtime.smartAnswered ? 'disabled' : ''} class="w-full p-4 rounded-2xl border-2 text-start flex items-center gap-3.5 transition-all hover:scale-[1.005] cursor-pointer" style="${btnStyle}">
+                    ${badge}
+                    <span class="text-sm sm:text-base font-bold leading-snug">${escapeHtml(askDefinition ? opt.term : opt.def)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${runtime.smartAnswered ? `
+              <div class="mt-6 pt-4 border-t flex items-center justify-between gap-3 animate-pop" style="border-color: var(--border-color)">
+                <div class="text-xs sm:text-sm font-extrabold ${options[runtime.smartSelectedIdx].id === item.id ? 'text-emerald-600' : 'text-rose-500'}">
+                  ${options[runtime.smartSelectedIdx].id === item.id
+                    ? '💅 إجابة ملكية صحيحة! تم رفع مستوى إتقانكِ.'
+                    : '🎀 ولا يهمك! هنعيد السؤال ده تاني عشان يثبت.'}
+                </div>
+                <button onclick="nextSmartQuestion(); renderWorkspace();" class="px-5 py-2.5 rounded-2xl girlie-badge font-extrabold text-sm shrink-0 cursor-pointer">
+                  التالي ←
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // STUDY MODE 2: 3D FLASHCARDS
+    // ---------------------------------------------------------
+    function renderFlashcards(container) {
+      const kit = getActiveKit();
+      const items = runtime.fcShuffledItems || kit.items;
+      if (!items.length) return;
+
+      if (runtime.fcIndex >= items.length) runtime.fcIndex = 0;
+      const current = items[runtime.fcIndex];
+
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-5 animate-pop">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-muted">بطاقة ${runtime.fcIndex + 1} من ${items.length}</span>
+            <button onclick="shuffleFlashcards()" class="px-3.5 py-1.5 rounded-2xl border text-xs font-extrabold flex items-center gap-1.5 hover:bg-pink-500/5 cursor-pointer" style="border-color: var(--border-color)">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5" style="color: var(--accent-color)"></i>
+              <span>خلط البطاقات</span>
+            </button>
+          </div>
+
+          <div onclick="flipFlashcard()" class="perspective-1000 h-72 sm:h-80 cursor-pointer select-none">
+            <div class="relative w-full h-full transition-transform duration-500 transform-style-3d ${runtime.fcFlipped ? 'rotate-y-180' : ''}">
+              <div class="absolute inset-0 backface-hidden surface-card border-2 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm" style="border-color: var(--border-color)">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold px-3 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-color)">المصطلح / Concept</span>
+                  <span class="text-xs text-muted flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> اضغطي للقلب</span>
+                </div>
+                <div class="text-center my-auto">
+                  <h3 class="text-2xl sm:text-3xl font-black leading-snug">${escapeHtml(current.term)}</h3>
+                </div>
+                <div class="text-center text-xs text-muted font-bold">
+                  ${current.mastery >= 2 ? '👑 تم إتقان البطاقة' : '🎀 قيد المراجعة'}
+                </div>
+              </div>
+
+              <div class="absolute inset-0 backface-hidden rotate-y-180 surface-card border-2 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-md" style="border-color: var(--accent-color)">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold px-3 py-1 rounded-full girlie-badge">التعريف / Explanation</span>
+                  <span class="text-xs text-muted">اضغطي للعودة</span>
+                </div>
+                <div class="text-center my-auto overflow-y-auto">
+                  <p class="text-lg sm:text-xl font-bold leading-relaxed">${escapeHtml(current.def)}</p>
+                </div>
+                <div class="text-center text-xs font-extrabold" style="color: var(--accent-color)">
+                  قيّمي حفظكِ بالأسفل 👇
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button onclick="prevFlashcard()" class="py-3 px-4 rounded-2xl border font-extrabold text-sm flex items-center justify-center gap-1.5 hover:bg-pink-500/5 cursor-pointer" style="border-color: var(--border-color)">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              <span>السابق</span>
+            </button>
+            <button onclick="rateFlashcard('${current.id}', 1)" class="py-3 px-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>🤔 أحتاج مراجعة</span>
+            </button>
+            <button onclick="rateFlashcard('${current.id}', 2)" class="py-3 px-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>💅 حفظتها!</span>
+            </button>
+            <button onclick="nextFlashcard()" class="py-3 px-4 rounded-2xl girlie-badge font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>التالي</span>
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipFlashcard() { runtime.fcFlipped = !runtime.fcFlipped; renderWorkspace(); }
+    function nextFlashcard() {
+      const len = (runtime.fcShuffledItems || getActiveKit().items).length;
+      runtime.fcIndex = (runtime.fcIndex + 1) % len;
+      runtime.fcFlipped = false;
+      renderWorkspace();
+    }
+    function prevFlashcard() {
+      const len = (runtime.fcShuffledItems || getActiveKit().items).length;
+      runtime.fcIndex = (runtime.fcIndex - 1 + len) % len;
+      runtime.fcFlipped = false;
+      renderWorkspace();
+    }
+    function shuffleFlashcards() {
+      runtime.fcShuffledItems = shuffleArray(getActiveKit().items);
+      runtime.fcIndex = 0;
+      runtime.fcFlipped = false;
+      renderWorkspace();
+      showToast('تم خلط البطاقات 🔀🎀');
+    }
+    function rateFlashcard(itemId, level) {
+      const kit = getActiveKit();
+      const item = kit.items.find(i => i.id === itemId);
+      if (item) item.mastery = level;
+      saveState();
+      renderSidebarKits();
+      nextFlashcard();
+    }
+
+    // ---------------------------------------------------------
+    // STUDY MODE 3: PRACTICE TEST
+    // ---------------------------------------------------------
+    function generatePracticeTest() {
+      const kit = getActiveKit();
+      const items = shuffleArray(kit.items);
+      runtime.testQuestions = items.map((item, index) => {
+        const type = index % 2 === 0 ? 'mcq' : 'tf';
+        if (type === 'mcq') {
+          const distractors = shuffleArray(kit.items.filter(i => i.id !== item.id)).slice(0, 3);
+          const choices = shuffleArray([item, ...distractors]).map(c => c.term);
+          return { id: item.id, type: 'mcq', prompt: item.def, choices, correctAnswer: item.term };
+        } else {
+          const isTrue = Math.random() > 0.45;
+          const randomOther = kit.items.find(i => i.id !== item.id) || item;
+          const shownDef = isTrue ? item.def : randomOther.def;
+          return {
+            id: item.id,
+            type: 'tf',
+            prompt: `هل العبارة التالية صحيحة؟\n"${item.term}" : ${shownDef}`,
+            choices: ['صح (True)', 'خطأ (False)'],
+            correctAnswer: isTrue ? 'صح (True)' : 'خطأ (False)'
+          };
+        }
+      });
+      runtime.testUserAnswers = {};
+      runtime.testSubmitted = false;
+    }
+
+    function selectTestAnswer(qIdx, choice) {
+      if (runtime.testSubmitted) return;
+      runtime.testUserAnswers[qIdx] = choice;
+      renderWorkspace();
+    }
+
+    function submitPracticeTest() {
+      runtime.testSubmitted = true;
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPracticeTest(container) {
+      if (!runtime.testQuestions.length) generatePracticeTest();
+
+      let score = 0;
+      if (runtime.testSubmitted) {
+        runtime.testQuestions.forEach((q, idx) => {
+          if (runtime.testUserAnswers[idx] === q.correctAnswer) score++;
+        });
+      }
+
+      const total = runtime.testQuestions.length;
+      const pct = total ? Math.round((score / total) * 100) : 0;
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5 animate-pop">
+          ${runtime.testSubmitted ? `
+            <div class="surface-card border-2 rounded-3xl p-6 text-center shadow-sm" style="border-color: var(--accent-color)">
+              <div class="text-4xl mb-2">${pct >= 80 ? '👑' : pct >= 50 ? '💅' : '📚'}</div>
+              <h3 class="text-2xl font-black">نتيجتكِ: ${score} من ${total} (${pct}%)</h3>
+              <p class="text-sm text-muted mt-1">${pct >= 80 ? "what, like it's hard? 💅 أداء أسطوري!" : 'راجعي الإجابات بالأسفل لتثبيت كل النقاط ✨'}</p>
+              <button onclick="generatePracticeTest(); renderWorkspace();" class="mt-4 px-5 py-2.5 rounded-2xl girlie-badge font-extrabold text-sm cursor-pointer">
+                توليد اختبار جديد ✨
+              </button>
+            </div>
+          ` : `
+            <div class="surface-card border rounded-2xl p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-extrabold text-base">اختبار تدريبي شامل (${total} أسئلة)</h3>
+                <p class="text-xs text-muted">مولّد تلقائياً من مادتكِ الدراسية</p>
+              </div>
+              <button onclick="generatePracticeTest(); renderWorkspace();" class="px-3.5 py-2 rounded-xl border text-xs font-extrabold hover:bg-pink-500/5 cursor-pointer" style="border-color: var(--border-color)">
+                إعادة توليد
+              </button>
+            </div>
+          `}
+
+          <div class="space-y-4">
+            ${runtime.testQuestions.map((q, qIdx) => {
+              const userAns = runtime.testUserAnswers[qIdx];
+              return `
+                <div class="surface-card border rounded-2xl p-5">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg" style="background-color: var(--accent-soft); color: var(--accent-color)">
+                      سؤال ${qIdx + 1} • ${q.type === 'mcq' ? 'اختيار من متعدد' : 'صح أم خطأ'}
+                    </span>
+                    ${runtime.testSubmitted ? (
+                      userAns === q.correctAnswer
+                        ? '<span class="text-xs font-extrabold text-emerald-600">✅ إجابة صحيحة</span>'
+                        : '<span class="text-xs font-extrabold text-rose-500">❌ إجابة خاطئة</span>'
+                    ) : ''}
+                  </div>
+                  <p class="font-extrabold text-sm sm:text-base whitespace-pre-line leading-relaxed mb-4">${escapeHtml(q.prompt)}</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${q.choices.map(choice => {
+                      const isSelected = userAns === choice;
+                      let style = `border-color: ${isSelected ? 'var(--accent-color)' : 'var(--border-color)'}; background-color: ${isSelected ? 'var(--accent-soft)' : 'transparent'};`;
+                      if (runtime.testSubmitted) {
+                        if (choice === q.correctAnswer) style = 'border-color: #10b981; background-color: rgba(16,185,129,0.15);';
+                        else if (isSelected && choice !== q.correctAnswer) style = 'border-color: #f43f5e; background-color: rgba(244,63,94,0.15);';
+                      }
+                      return `
+                        <button onclick="selectTestAnswer(${qIdx}, '${escapeJs(choice)}')" class="p-3 rounded-xl border-2 text-start text-sm font-bold transition cursor-pointer" style="${style}">
+                          ${escapeHtml(choice)}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${!runtime.testSubmitted ? `
+            <div class="flex justify-end">
+              <button onclick="submitPracticeTest()" class="px-8 py-3.5 rounded-2xl girlie-badge font-extrabold text-sm cursor-pointer">
+                تصحيح الاختبار وعرض النتيجة ✨
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // STUDY MODE 4: STUDY GUIDE + SOURCE VIEWER + AI BESTIE TUTOR
+    // ---------------------------------------------------------
+    function renderStudyGuide(container) {
+      const kit = getActiveKit();
+
+      // Build Media Source Embed if YouTube or Image exists
+      let sourceMediaHtml = '';
+      if (kit.sourceType === 'youtube' && kit.sourceMeta?.youtubeId) {
+        sourceMediaHtml = `
+          <div class="surface-card border-2 rounded-3xl p-4 space-y-2" style="border-color: var(--border-color)">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold flex items-center gap-1.5" style="color: var(--accent-color)">
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+                <span>فيديو المحاضرة المرفق</span>
+              </span>
+              <span class="text-[11px] text-muted truncate max-w-xs">${escapeHtml(kit.sourceMeta.youtubeTitle || '')}</span>
+            </div>
+            <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black">
+              <iframe src="https://www.youtube.com/embed/${kit.sourceMeta.youtubeId}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+            </div>
+          </div>
+        `;
+      } else if (kit.sourceType === 'image' && kit.sourceMeta?.imageUrl) {
+        sourceMediaHtml = `
+          <div class="surface-card border-2 rounded-3xl p-4 space-y-2" style="border-color: var(--border-color)">
+            <span class="text-xs font-extrabold flex items-center gap-1.5" style="color: var(--accent-color)">
+              <i data-lucide="image" class="w-4 h-4"></i>
+              <span>صورة النوتس / الكتاب المرفوعة</span>
+            </span>
+            <img src="${kit.sourceMeta.imageUrl}" class="max-h-72 mx-auto rounded-2xl border object-contain" style="border-color: var(--border-color)" alt="Study Notes" />
+          </div>
+        `;
+      } else if (kit.sourceType === 'file' && kit.sourceMeta?.fileName) {
+        sourceMediaHtml = `
+          <div class="surface-card border rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs font-extrabold" style="border-color: var(--border-color); background-color: var(--accent-soft)">
+            <span>📄</span>
+            <span>تم توليد هذا الملخص من الملف: <strong>${escapeHtml(kit.sourceMeta.fileName)}</strong></span>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-pop">
+          <div class="lg:col-span-2 space-y-4">
+            ${sourceMediaHtml}
+
+            <div class="surface-card border rounded-3xl p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <i data-lucide="sparkles" class="w-5 h-5" style="color: var(--accent-color)"></i>
+                <h3 class="font-extrabold text-lg">الملخص التنفيذي للمادة</h3>
+              </div>
+              <p class="text-sm sm:text-base leading-relaxed text-muted font-medium">${escapeHtml(kit.summary || '')}</p>
+            </div>
+
+            <div class="surface-card border rounded-3xl p-6">
+              <h3 class="font-extrabold text-lg flex items-center gap-2 mb-4">
+                <i data-lucide="list-checks" class="w-5 h-5" style="color: var(--accent-color)"></i>
+                <span>المفاهيم والمصطلحات الأساسية (${kit.items.length})</span>
+              </h3>
+              <div class="space-y-3">
+                ${kit.items.map((item, i) => `
+                  <div class="p-4 rounded-2xl border transition hover:scale-[1.005]" style="border-color: var(--border-color)">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-extrabold text-sm sm:text-base" style="color: var(--accent-color)">${i + 1}. ${escapeHtml(item.term)}</span>
+                      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft)">
+                        ${item.mastery >= 2 ? '👑 مُتقن' : item.mastery === 1 ? '✨ قيد التعلم' : '🎀 جديد'}
+                      </span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-muted">${escapeHtml(item.def)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Embedded AI Bestie Tutor -->
+          <div class="surface-card border-2 rounded-3xl p-5 flex flex-col h-[560px]" style="border-color: var(--border-color)">
+            <div class="flex items-center gap-2.5 pb-3 border-b" style="border-color: var(--border-color)">
+              <div class="w-9 h-9 rounded-2xl girlie-badge flex items-center justify-center text-base">🎀</div>
+              <div>
+                <h4 class="font-extrabold text-sm">Coding Bestie AI Tutor ✨</h4>
+                <span class="text-[11px] text-muted">اسأليني عن أي نقطة في الدرس</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 py-2.5 border-b" style="border-color: var(--border-color)">
+              <button onclick="askTutorQuick('اشرحي لي أصعب مفهوم في هذه المادة بأسلوب مبسط مع مثال عملي')" class="text-[11px] font-extrabold px-2.5 py-1 rounded-xl border hover:bg-pink-500/5 cursor-pointer" style="border-color: var(--border-color)">💡 بسّطي لي بمثال</button>
+              <button onclick="askTutorQuick('أعطيني 3 أسئلة امتحان متوقعة على هذا الدرس مع إجاباتها')" class="text-[11px] font-extrabold px-2.5 py-1 rounded-xl border hover:bg-pink-500/5 cursor-pointer" style="border-color: var(--border-color)">👑 أسئلة امتحان</button>
+            </div>
+
+            <div id="tutor-messages" class="flex-1 overflow-y-auto py-3 space-y-3 text-sm">
+              ${runtime.chatHistory.length === 0 ? `
+                <div class="p-3.5 rounded-2xl text-xs leading-relaxed font-medium" style="background-color: var(--accent-soft)">
+                  أهلاً يا <strong>${escapeHtml(appState.profile.name)}</strong>! 🎀 أنا معكِ خطوة بخطوة في <strong>"${escapeHtml(kit.title)}"</strong>. اسأليني أي سؤال!
+                </div>
+              ` : runtime.chatHistory.map(msg => `
+                <div class="p-3 rounded-2xl text-xs sm:text-sm leading-relaxed whitespace-pre-line ${msg.role === 'user' ? 'text-white mr-6 font-bold' : 'border ml-4'}" style="${msg.role === 'user' ? 'background-color: var(--accent-color)' : 'border-color: var(--border-color)'}">
+                  ${escapeHtml(msg.text)}
+                </div>
+              `).join('')}
+            </div>
+
+            <form onsubmit="handleTutorSubmit(event)" class="pt-2.5 border-t flex gap-2" style="border-color: var(--border-color)">
+              <input id="tutor-input" type="text" class="flex-1 px-3 py-2 rounded-xl border bg-transparent text-xs sm:text-sm focus:outline-none" style="border-color: var(--border-color)" placeholder="اكتبي سؤالكِ هنا..." />
+              <button type="submit" class="p-2.5 rounded-xl girlie-badge cursor-pointer shrink-0">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      const chatBox = document.getElementById('tutor-messages');
+      if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function askTutorQuick(prompt) {
+      document.getElementById('tutor-input').value = prompt;
+      handleTutorSubmit(new Event('submit'));
+    }
+
+    async function handleTutorSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('tutor-input');
+      const question = input.value.trim();
+      if (!question) return;
+
+      input.value = '';
+      runtime.chatHistory.push({ role: 'user', text: question });
+      runtime.chatHistory.push({ role: 'assistant', text: 'جاري التفكير... 🎀⏳' });
+      renderWorkspace();
+
+      const kit = getActiveKit();
+      const contextText = kit.items.map(i => `- ${i.term}: ${i.def}`).join('\n');
+
+      try {
+        const answer = await callGeminiText(
+          `أنتِ صديقة ومعلمة ذكية تشجعين الطالبة "${appState.profile.name}" بأسلوب داعم وواضح في مادة "${kit.title}". أجيبي بدقة واختصار بناءً على محتوى الدرس:\n${contextText}`,
+          question
+        );
+        runtime.chatHistory[runtime.chatHistory.length - 1].text = answer;
+      } catch (err) {
+        runtime.chatHistory[runtime.chatHistory.length - 1].text =
+          `ملخص سريع من "${kit.title}":\n` +
+          kit.items.slice(0, 2).map(i => `• ${i.term}: ${i.def}`).join('\n');
+      }
+      renderWorkspace();
+    }
+
+    // ---------------------------------------------------------
+    // STUDY MODE 5: MATCH GAME
+    // ---------------------------------------------------------
+    function initMatchGame() {
+      stopMatchTimer();
+      const kit = getActiveKit();
+      const subset = shuffleArray(kit.items).slice(0, 5);
+      const cards = [];
+      subset.forEach(item => {
+        cards.push({ uid: `t-${item.id}`, pairId: item.id, type: 'term', text: item.term });
+        cards.push({ uid: `d-${item.id}`, pairId: item.id, type: 'def', text: item.def });
+      });
+      runtime.matchCards = shuffleArray(cards);
+      runtime.matchSelected = [];
+      runtime.matchMatchedIds = [];
+      runtime.matchTimer = 0;
+
+      runtime.matchInterval = setInterval(() => {
+        runtime.matchTimer += 0.1;
+        const timerEl = document.getElementById('match-timer-val');
+        if (timerEl) timerEl.textContent = runtime.matchTimer.toFixed(1) + 's';
+      }, 100);
+    }
+
+    function stopMatchTimer() {
+      if (runtime.matchInterval) {
+        clearInterval(runtime.matchInterval);
+        runtime.matchInterval = null;
+      }
+    }
+
+    function selectMatchCard(uid) {
+      if (runtime.matchSelected.length >= 2) return;
+      const card = runtime.matchCards.find(c => c.uid === uid);
+      if (!card || runtime.matchMatchedIds.includes(card.pairId)) return;
+      if (runtime.matchSelected.some(c => c.uid === uid)) return;
+
+      runtime.matchSelected.push(card);
+      renderWorkspace();
+
+      if (runtime.matchSelected.length === 2) {
+        const [c1, c2] = runtime.matchSelected;
+        if (c1.pairId === c2.pairId && c1.type !== c2.type) {
+          runtime.matchMatchedIds.push(c1.pairId);
+          runtime.matchSelected = [];
+          if (runtime.matchMatchedIds.length === runtime.matchCards.length / 2) {
+            stopMatchTimer();
+            const finalTime = runtime.matchTimer.toFixed(1);
+            if (!runtime.matchBestTime || parseFloat(finalTime) < parseFloat(runtime.matchBestTime)) {
+              runtime.matchBestTime = finalTime;
+            }
+          }
+          renderWorkspace();
+        } else {
+          setTimeout(() => {
+            runtime.matchSelected = [];
+            renderWorkspace();
+          }, 550);
+        }
+      }
+    }
+
+    function renderMatchGame(container) {
+      if (!runtime.matchCards.length) initMatchGame();
+      const isWon = runtime.matchMatchedIds.length === runtime.matchCards.length / 2 && runtime.matchCards.length > 0;
+
+      container.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-5 animate-pop">
+          <div class="surface-card border rounded-2xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-1.5 font-black text-lg" style="color: var(--accent-color)">
+                <i data-lucide="timer" class="w-5 h-5"></i>
+                <span id="match-timer-val">${runtime.matchTimer.toFixed(1)}s</span>
+              </div>
+              ${runtime.matchBestTime ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-xl" style="background-color: var(--accent-soft); color: var(--accent-color)">👑 أفضل رقم: ${runtime.matchBestTime}s</span>` : ''}
+            </div>
+            <button onclick="initMatchGame(); renderWorkspace();" class="px-4 py-2 rounded-2xl girlie-badge font-extrabold text-xs cursor-pointer">
+              إعادة اللعب
+            </button>
+          </div>
+
+          ${isWon ? `
+            <div class="surface-card border-2 rounded-3xl p-8 text-center shadow-sm" style="border-color: var(--accent-color)">
+              <div class="text-5xl mb-3">👑</div>
+              <h3 class="text-2xl font-black mb-1">Iconic Speed! 💅</h3>
+              <p class="text-muted text-sm mb-5">طابقتِ جميع المفاهيم في <strong>${runtime.matchTimer.toFixed(1)} ثانية</strong></p>
+              <button onclick="initMatchGame(); renderWorkspace();" class="px-6 py-3 rounded-2xl girlie-badge font-extrabold text-sm cursor-pointer">
+                العب جولة أخرى ✨
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+              ${runtime.matchCards.map(card => {
+                const isMatched = runtime.matchMatchedIds.includes(card.pairId);
+                const isSelected = runtime.matchSelected.some(c => c.uid === card.uid);
+                const isWrong = isSelected && runtime.matchSelected.length === 2;
+
+                if (isMatched) {
+                  return `<div class="h-36 rounded-2xl border border-dashed opacity-25 flex items-center justify-center font-bold" style="border-color: var(--border-color); color: var(--accent-color)">🎀</div>`;
+                }
+
+                let style = 'border-color: var(--border-color);';
+                if (isWrong) style = 'border-color: #f43f5e; background-color: rgba(244,63,94,0.15);';
+                else if (isSelected) style = 'border-color: var(--accent-color); background-color: var(--accent-soft); transform: scale(1.03);';
+
+                return `
+                  <button onclick="selectMatchCard('${card.uid}')" class="surface-card h-36 p-3 rounded-2xl border-2 flex items-center justify-center text-center text-xs sm:text-sm font-extrabold leading-snug transition-all hover:shadow-md cursor-pointer" style="${style}">
+                    ${escapeHtml(card.text)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // POMODORO, BACKUP & UTILITIES
+    // ---------------------------------------------------------
+    function togglePomodoro() {
+      const btn = document.getElementById('pomo-toggle-btn');
+      if (runtime.pomoRunning) {
+        clearInterval(runtime.pomoInterval);
+        runtime.pomoRunning = false;
+        btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i>`;
+      } else {
+        runtime.pomoRunning = true;
+        btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i>`;
+        runtime.pomoInterval = setInterval(() => {
+          if (runtime.pomoSeconds > 0) {
+            runtime.pomoSeconds--;
+            const mins = String(Math.floor(runtime.pomoSeconds / 60)).padStart(2, '0');
+            const secs = String(runtime.pomoSeconds % 60).padStart(2, '0');
+            document.getElementById('pomo-display').textContent = `${mins}:${secs}`;
+          } else {
+            clearInterval(runtime.pomoInterval);
+            runtime.pomoRunning = false;
+            showToast('انتهت جلسة التركيز! خذي استراحة قهوة ☕🎀');
+            resetPomodoro();
+          }
+        }, 1000);
+      }
+      lucide.createIcons();
+    }
+
+    function resetPomodoro() {
+      clearInterval(runtime.pomoInterval);
+      runtime.pomoRunning = false;
+      runtime.pomoSeconds = 25 * 60;
+      document.getElementById('pomo-toggle-btn').innerHTML = `<i data-lucide="play" class="w-4 h-4"></i>`;
+      document.getElementById('pomo-display').textContent = '25:00';
+      lucide.createIcons();
+    }
+
+    function exportBackup() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const dl = document.createElement('a');
+      dl.setAttribute("href", dataStr);
+      dl.setAttribute("download", `coding-girlie-study-${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+      showToast('تم تحميل نسخة احتياطية من موادكِ 💾🎀');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported.kits && imported.theme) {
+            appState = imported;
+            saveState();
+            applyTheme();
+            renderSidebarKits();
+            renderWorkspace();
+            showToast('تم استعادة بياناتكِ وثيمكِ بنجاح ✨');
+          }
+        } catch (err) {
+          showToast('ملف غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderWorkspace() {
+      const container = document.getElementById('workspace-content');
+      if (!container) return;
+      if (appState.activeMode !== 'match') stopMatchTimer();
+
+      switch (appState.activeMode) {
+        case 'smart': renderSmartStudy(container); break;
+        case 'flashcards': renderFlashcards(container); break;
+        case 'test': renderPracticeTest(container); break;
+        case 'guide': renderStudyGuide(container); break;
+        case 'match': renderMatchGame(container); break;
+      }
+      lucide.createIcons();
+    }
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'surface-card border-2 px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-extrabold flex items-center gap-2 animate-pop';
+      toast.style.borderColor = 'var(--accent-color)';
+      toast.innerHTML = `<span>🎀</span><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (appState.activeMode === 'flashcards') {
+        if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+        else if (e.code === 'ArrowLeft') { appState.lang === 'ar' ? nextFlashcard() : prevFlashcard(); }
+        else if (e.code === 'ArrowRight') { appState.lang === 'ar' ? prevFlashcard() : nextFlashcard(); }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      renderSidebarKits();
+      updateTabsUI();
+      renderWorkspace();
+    });
+  </script>
+</body>
+</html>
